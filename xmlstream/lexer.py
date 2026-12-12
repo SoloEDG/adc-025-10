@@ -10,6 +10,7 @@ class Lexer:
     def feed(self,chunk,final=False):
         if self.failed or self.done:raise ValueError('terminal parser')
         if not isinstance(chunk,bytes):raise TypeError('feed requires bytes')
+        if not chunk and not final:return
         self.bytes_received+=len(chunk)
         try:self.parser.Parse(chunk,final)
         except Exception as error:

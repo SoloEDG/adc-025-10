@@ -16,6 +16,8 @@ class Namespaces:
     def exit(self):
         if len(self._stack)==1:raise ValueError('namespace stack underflow')
         self._stack.pop()
+    def reset(self):
+        self._stack=[{'xml':XML}]
     def expand(self,name,attribute=False):
         bits=name.split(':')
         if len(bits)>2 or any(not x for x in bits):raise ValueError('invalid qualified name')

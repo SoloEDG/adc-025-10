@@ -20,3 +20,6 @@ class Retention:
         for key in tuple(self.active):self._append(key,'</'+frame.raw_name+'>')
         if frame.node_id not in self.active:return None
         parts=self.active.pop(frame.node_id);result=''.join(parts);self.bytes_live-=sum(len(p.encode()) for p in parts);return result
+    def abort(self):
+        """Drop undelivered payloads after a terminal parse failure."""
+        self.active.clear();self.bytes_live=0
